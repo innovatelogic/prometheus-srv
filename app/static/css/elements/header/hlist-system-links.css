@@ -1,0 +1,19 @@
+
+
+.color-fg-subtle {
+    color: var(--fgColor-muted, var(--color-fg-subtle)) !important;
+}
+
+
+
+.Link {
+    color: var(--fgColor-accent);
+    -webkit-text-decoration: none;
+    text-decoration: none;
+}
+
+
+
+.flex-wrap {
+    flex-wrap: wrap !important;
+}

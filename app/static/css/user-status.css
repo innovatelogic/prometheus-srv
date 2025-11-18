@@ -1,0 +1,15 @@
+
+.user-box-button {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+.user-name-div {
+    display: flex;
+}
+
+.user-name-placeholder {
+    color: white;
+}

@@ -1,0 +1,158 @@
+
+.Overlay:modal {
+    position: fixed;
+}
+
+/*
+.Overlay.Overlay--placement-left,
+.Overlay.Overlay--placement-right {
+    height: 100%;
+    max-height: unset;
+    position: fixed;
+}*/
+
+.Overlay.Overlay--size-small-portrait {
+    --overlay-height: 432px;
+    --overlay-width: 320px;
+}
+
+.Overlay.Overlay--mid-small-portrait {
+    --overlay-height: 432px;
+    --overlay-width: 1320px;
+}
+
+.Overlay {
+    background-color: var(--overlay-bgColor);
+    border: 0;
+    border-radius: var(--borderRadius-large);
+    /*box-shadow: var(--shadow-floating-small);*/
+    color: var(--fgColor-default);
+    display: flex;
+    flex-direction: column;
+    inset: 0;
+    margin: auto;
+    /*max-height: min(100vh - 2rem, var(--overlay-height));*/
+    min-width: 192px;
+    opacity: 1;
+    padding: 0;
+    position: static;
+    white-space: normal;
+    width: min(var(--overlay-width), 100vw - 2rem);
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+    height: 100%;
+    min-height: 100%;
+}
+
+.Overlay-header 
+.Overlay-headerContentWrap {
+    align-items: flex-start;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.5rem 0 0.5rem;
+}
+
+.Overlay.is-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Overlay placed on the right */
+.Overlay.Overlay--placement-right {
+    right: 0;
+    left: auto;
+    top: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.Overlay
+.Overlay--placement-left {
+     border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* When visible, slide in from the right */
+.Overlay.Overlay--placement-right.is-visible {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+}
+
+dialog.Overlay:not([open]) {
+    display: none;
+}
+
+.Overlay-titleWrap {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+:is(.Overlay-header .Overlay-headerContentWrap) .Overlay-actionWrap {
+    display: flex
+;
+    flex-direction: row;
+    /*gap: var(--stack-gap-condensed);*/
+    gap: 0.5rem;
+}
+
+.Overlay-closeButton.close-button {
+    border: var(1px, max(var(1px), 0.0625rem)) solid transparent;
+}
+
+.Overlay-closeButton {
+    position: relative;
+    display: grid;
+    width: var(--base-size-32, 2rem);
+    height: var(--base-size-32, 2rem);
+    padding: 0;
+    color: var(--fgColor-muted);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    user-select: none;
+    background-color: initial;
+    border: var(--borderWidth-thin, max(var(--borderWidth-thin), 0.0625rem)) solid transparent;
+    border-radius: var(--borderRadius-medium, var(--borderRadius-medium));
+    transition: .2s cubic-bezier(0.3, 0, 0.5, 1);
+    transition-property: color, background-color, border-color;
+    align-self: flex-start;
+    flex-shrink: 0;
+    place-content: center;
+}
+
+.Overlay-closeButton {
+    align-self: flex-start;
+    background-color: initial;
+    border: var(--borderWidth-thin) solid #0000;
+    border-radius: var(--borderRadius-medium);
+    color: var(--fgColor-muted);
+    cursor: pointer;
+    display: grid;
+    flex-shrink: 0;
+    height: var(--base-size-32);
+    padding: 0;
+    place-content: center;
+    position: relative;
+    transition: .2s cubic-bezier(0.3, 0, 0.5, 1);
+    transition-property: color, background-color, border-color;
+    -webkit-user-select: none;
+    user-select: none;
+    width: var(--base-size-32);
+}
+
+.Overlay-closeButton:hover {
+    background-color: var(--button-default-bgColor-hover);
+}
+
+.Overlay-body {
+    flex-grow: 1;
+    font-size: var(--text-body-size-medium);
+    /*overflow-y: auto;*/
+    padding: var(--stack-padding-normal);
+    scrollbar-width: thin;
+}

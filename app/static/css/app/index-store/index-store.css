@@ -1,0 +1,151 @@
+@import url("accordeon.css");
+@import url("store-item-right-popup.css");
+
+.wrap-index-store {
+  display: flex; /* Enables Flexbox layout for the container*/
+  height: auto; /* Optional: Sets the height of the container to fill the viewport */
+  min-height: 100vh;
+}
+
+.items-list-image {
+    height: 100px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.no-items-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    color: #888;
+    text-align: center;
+    font-weight: bold;
+}
+
+.list-row-container {
+    background: linear-gradient(180deg, lab(97.16% -0.12 -1.68), lab(87.16% -0.12 -1.68)); 
+    color: #444;
+    display: flex;
+    flex-direction: row; 
+    gap: 10px;            
+}
+
+.button-toggle-left-sidebar {
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 4px;
+    padding: 12px;
+    overflow: hidden;
+    vertical-align: middle;
+    cursor: pointer;
+    height: 24px;
+    width: 24px;
+    -webkit-user-select: none;
+    -webkit-flex: 0 0 auto;
+    -webkit-box-flex: 0;
+    -webkit-box-flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+}
+
+.store-item-details-image {
+    height: 300px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.square-container {
+  width: 150px;               /* or 100%, or any size you want */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.square-container img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;          /* Maintains image proportions and crops */
+  object-position: center;    /* Center the crop */
+  display: block;
+}
+
+.square-container-small {
+  width: 50px;               /* or 100%, or any size you want */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.square-container-small-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;          /* Maintains image proportions and crops */
+  object-position: center;    /* Center the crop */
+  display: block;
+
+  border-top-left-radius: 3px; 
+  border-top-right-radius: 3px; 
+  border-bottom-left-radius: 3px; 
+  border-bottom-right-radius: 3px;
+}
+
+
+.accordion {
+  /*background-color: #5698bb;*/
+  /*color: #444;*/
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 25px;
+  transition: 0.4s;
+}
+
+.small-item-image {
+  display: block; 
+}
+
+.multiline-label {
+  display: block;                 /* Make it a block element */
+  min-width: 0;  /* ensures long words won’t push parent */
+  width: 100%; /* or a fixed px width matching container */
+  max-height: calc(1.2em * 5);    /* Limit to 5 lines (optional) */
+  min-height: calc(1.2em * 5); /* <- ensure at least 1 line is visible even if empty */
+  overflow: hidden;              /* Hide overflowed text */
+  text-overflow: ellipsis;
+  white-space: normal;           /* Allow line wrapping */
+  line-height: 1.2em;
+  word-wrap: break-word;
+}
+
+[id="items.DBAttributeStoreItem"] {
+  display: flex;
+  flex-wrap: wrap; /* optional, to wrap images in row */
+  gap: 4px;
+}
+
+
+.list-item-row-name-image-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Push top & bottom content apart */
+  flex: 1; /* take full height of parent */
+}
+
+.Di {
+    white-space: nowrap;
+    padding: .3em 8px 0 0;
+}
+
+.price-container {
+  display: inline-flex;   /* keep children in one row */
+  align-items: baseline;  /* align numbers and text nicely */
+  white-space: nowrap;    /* prevent wrapping */
+  margin-left: auto;          /* push this block to the right */
+  margin-right: var(--h6-size);
+}

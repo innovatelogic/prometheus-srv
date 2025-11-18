@@ -1,0 +1,8 @@
+.no-wrap {
+    white-space: nowrap !important;
+}
+
+.b-inline
+{
+    display: inline-block; /* keeps them aligned horizontally */
+}

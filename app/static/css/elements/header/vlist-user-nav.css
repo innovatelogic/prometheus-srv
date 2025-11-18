@@ -1,0 +1,86 @@
+
+.ActionListWrap {
+    list-style: none;
+}
+
+.ActionListWrap--inset, .ActionListWrap--inset[popover] {
+    padding: var(--base-size-8);
+}
+
+.ActionListContent {
+    background-color: initial;
+    border: none;
+    border-radius: var(--borderRadius-medium);
+    color: var(--control-fgColor-rest);
+    display: grid;
+    padding-block: var(--actionListContent-paddingBlock);
+    padding-inline: var(--control-medium-paddingInline-condensed);
+    position: relative;
+    text-align: left;
+    touch-action: manipulation;
+    transition: background 33.333ms linear;
+    -webkit-user-select: none;
+    user-select: none;
+    width: 100%;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    align-items: start;
+    grid-template-areas: "leadingAction leadingVisual label trailingVisual trailingAction";
+    grid-template-columns: min-content min-content minmax(0, auto) min-content min-content;
+    grid-template-rows: min-content;
+}
+
+.ActionListContent>:not(:last-child) {
+    margin-right: var(--control-medium-gap);
+}
+
+.ActionListItem-action, .ActionListItem-visual {
+    color: var(--fgColor-muted);
+    display: flex;
+    min-height: var(--control-medium-lineBoxHeight);
+    pointer-events: none;
+    fill: var(--fgColor-muted);
+    align-items: center;
+}
+
+.ActionListItem {
+    background-color: var(--control-transparent-bgColor-rest);
+    border-radius: var(--borderRadius-medium);
+    list-style: none;
+    position: relative;
+}
+
+.ActionListItem-label {
+    color: var(--fgColor-default);
+    font-size: var(--text-body-size-medium);
+    font-weight: var(--base-text-weight-normal);
+    grid-area: label;
+    line-height: var(--text-body-lineHeight-medium);
+    position: relative;
+}
+
+:is(
+    .ActionListItem:not(.ActionListItem--hasSubItem),
+    .ActionListItem.ActionListItem--hasSubItem > .ActionListContent
+    ):active:not(.ActionListItem--navActive) {
+    box-shadow: var(--boxShadow-thin) var(--control-transparent-borderColor-active);
+    outline: solid var(--borderWidth-thin) rgba(0, 0, 0, 0);
+    outline-offset: calc(var(--borderWidth-thin) * -1);
+}
+
+:is(.ActionListItem:not(.ActionListItem--hasSubItem),
+    .ActionListItem.ActionListItem--hasSubItem > .ActionListContent
+    ):active {
+    background: var(--control-transparent-bgColor-active);
+}
+
+.ActionListItem:active, 
+.ActionListItem:hover {
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    :is(.ActionListItem:not(.ActionListItem--hasSubItem),.ActionListItem.ActionListItem--hasSubItem>.ActionListContent):hover {
+        background-color: var(--control-transparent-bgColor-hover);
+        cursor: pointer;
+    }
+}

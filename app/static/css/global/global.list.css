@@ -1,0 +1,12 @@
+
+ul, ol {
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Example: Set default margins for list items */
+li {
+  margin-bottom: 0.5em;
+}
+

@@ -1,0 +1,113 @@
+
+:root {
+  --max-sidebar-width: 20vw;
+  --min-sidebar-width: 10px;
+  --list-content-min-width: 600px;
+}
+
+.sidebar-left {
+  display: block;
+  height: 100%;
+  width: var(--max-sidebar-width);
+  /*position: fixed;*/
+  z-index: 0;
+  top: 0;
+  left: 0;
+  /*background-color: #111111;*/
+  overflow-x: hidden;
+  padding-top: 16px;
+  min-width: var(--min-sidebar-width);   /* critical */
+  flex-shrink: 0;
+}
+
+.sidebar-right {
+  display: block;
+  height: 100%;
+  width: var(--max-sidebar-width);
+  /*position: fixed;*/
+  z-index: 0;
+  top: 0;
+  right: 0;
+  /*background-color: #111111;*/
+  overflow-x: hidden;
+  padding-top: 16px;
+  min-width: var(--min-sidebar-width);   /* critical */
+  flex-shrink: 0;
+}
+
+.list-content-wrapper{
+  flex-grow: 1;
+  min-width: var(--list-content-min-width); 
+  z-index: 1; /* Sit on top */
+}
+
+@media screen and (min-width: 620px) {
+  .sidebar-left,
+  .sidebar-right {
+    width: min(var(--max-sidebar-width), max(0px, calc((100vw - var(--list-content-min-width)) / 2)));
+    min-width: var(--min-sidebar-width);
+    max-width: var(--max-sidebar-width);
+  }
+}
+
+@media screen and (max-width: 619px) {
+  .sidebar-left,
+  .sidebar-right {
+    width: 0;
+    min-width: var(--min-sidebar-width);
+    padding: 1px;
+    overflow: hidden;
+  }
+}
+
+.sidebar-left.collapsed {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+  
+/* Style sidebar links */
+.sidebar-left a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #818181;
+  display: block;
+}
+  
+  /* Style links on mouse-over*/
+.sidebar-left a:hover {
+  color: #bfbaba;
+}
+
+.sidebar-left a.active {
+  background-color: #434242; /* White background */
+  color: rgb(244, 239, 239); /* Black text */
+  font-weight: bold;
+  border-radius: 5px; /* Optional for rounded corners */
+}
+  
+/* Style the main content */
+.main {
+  margin-left: 160px; /* Same as the width of the sidenav */
+  padding: 0px 10px;
+}
+
+.wrap {
+  display: flex; /* Enables Flexbox layout for the container*/
+  height: 100vh; /* Optional: Sets the height of the container to fill the viewport */
+}
+
+/* Add media queries for small screens (when the height of the screen is less than 450px, add a smaller padding and font-size)*/
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+}
+
+.right-sidebar-container {
+  display: flex;
+  /* Ensures the container takes up the full width of its parent */
+  width: 100%;
+}
+  
+

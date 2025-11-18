@@ -1,0 +1,313 @@
+:root {
+  --img-square-box: 150px;
+  --img-square-box-expanded: 320px;
+}
+
+.accordeon-panel {
+  /*padding: 0 18px;*/
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.15s ease-out;
+  max-width: 100%;
+}
+
+/* Optional: when expanded */
+.list-row-container.active + .accordeon-panel {
+  max-height: 500px; /* or dynamically set in JS */
+  min-width: 0;
+}
+
+#DBStoreItem #title_wide_ch {
+  font-size: 17px;
+  line-height: 1.2em;         /* height of one line */
+  max-height: 2.4em;          /* 2 lines * 1.2em line-height */
+  
+  display: -webkit-box;       /* enable box layout */
+  -webkit-box-orient: vertical;
+  
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;        /* allow wrapping */
+  word-break: break-word;     /* break long words */
+  
+  width: 100%;                /* or a fixed width if needed */
+}
+
+.list-item-multiline-ellipsis {
+    display: -webkit-box;
+    display: box;                        /* fallback for older browsers (optional) */
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+  
+    -webkit-line-clamp: 2;
+    line-clamp: 2;                       /* NEW: standard syntax (future-facing) */
+  
+    font-weight: lighter;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  
+    width: 100%; /* or a fixed px width matching container */
+    max-width: 600px; /* optional to limit max width */
+
+    line-height: 1.2em;
+    max-height: 2.4em;
+    word-break: break-word;
+  
+    color: var(--fgColor-default);
+    font-size: var(--text-body-size-medium);
+}
+
+[id$="main-DBStoreItem"] #title_wide_ch {
+    color: var(--fgColor-default);
+    font-weight: var(--base-text-weight-light);
+    font-size: var(--text-title-size-small);
+}
+
+.accordeon.expanded[id$="main-DBStoreItem"] #title_wide_ch {
+    font-weight: var(--base-text-weight-semibold);
+}
+
+[id$="main-DBStoreItem"] #price_float {
+    color: var(--fgColor-default);
+    font-weight: var(--base-text-weight-light);
+    font-size: var(--text-title-size-small);
+    display: block;
+    text-align: right;
+}
+
+.accordeon.expanded[id$="main-DBStoreItem"] #price_float {
+    font-weight: var(--base-text-weight-semibold);
+}
+
+.accordeon.expanded[id$="main-DBStoreItem"] #accordeon_price_fraction {
+    font-weight: var(--base-text-weight-semibold);
+}
+
+
+[id$=".DBAttributeStoreItem"] #desc_wide_ch {
+    color: var(--fgColor-default);
+    font-weight: var(--base-text-weight-light);
+    font-size: var(--text-codeInline-size);
+    margin: 10px;
+}
+
+.table-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.list-item-index-store {
+    border-width: 3px;
+    border-style: light solid;
+    border-top-left-radius: 10px; 
+    border-top-right-radius: 10px; 
+    border-bottom-left-radius: 10px; 
+    border-bottom-right-radius: 10px;
+    border-color: var(--borderColor-default);
+    overflow: hidden;
+    background-color: var(--bgColor-accordeon-item-0);
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.2); /* added shadow */
+    min-width: 0;
+}
+
+.list-item-index-store:hover {
+    background-color: var(--bgColor-accordeon-item-hover);
+    cursor: pointer;
+}
+
+.list-item-index-store.expanded {
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+    background-color: var(--bgColor-accordeon-item-expanded);
+}
+
+
+table.t_inner-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.t_inner-table th:nth-child(2) {
+    width: 150px; /* set your desired width */
+    min-width: 150px;
+    max-width: 200px;
+    text-align: right; /* optional: align price to the right */
+    padding-right: 10px; /* optional: add some padding */
+}
+
+th.link-col,
+td.link-col {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    text-align: right;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-right: 10px;
+}
+
+
+.square-box {
+    width: 60px;
+    aspect-ratio: 1 / 1;
+    background: #8cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 2rem;
+    overflow: hidden;
+    box-shadow: 2px 2px 2px rgba(0,0,0,0.08); /* added shadow */
+}
+
+.square-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Fills the square, cropping if needed */
+  display: block;
+ 
+}
+
+.accordeon {
+  display: flex;
+  flex-direction: row;
+}
+
+.accordeon.active {
+    /* Optional styling for active header */
+    font-weight: bold;
+}
+
+.accordeon .square-box {
+  width: var(--img-square-box);
+  height: var(--img-square-box);
+  margin-top: 5px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+  aspect-ratio: 1 / 1;
+  background: #8cf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.1s cubic-bezier(0.4,0,0.2,1), height 0.1s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 8px;
+}
+
+.accordeon.expanded .square-box {
+  width: var(--img-square-box-expanded); 
+  height: var(--img-square-box-expanded);
+}
+
+
+
+.image-row {
+    display: none;
+    flex-direction: row;
+    gap: 8px; /* Optional: spacing between images */
+    flex-wrap: wrap; /* Optional: wrap to next line if needed */
+}
+
+.accordeon.expanded .image-row {
+    display: flex;
+}
+
+
+.accordeon-cols-wrapper {
+    display: flex;
+    align-items: flex-start; /* align all by top */
+    gap: 1rem;              /* optional spacing */
+    /*height: 100%;*/
+    width:  100%;
+    min-height: 0;
+    min-width: 100%;
+}
+
+#accordeon-rightCol {
+    float: right;
+    width: 150px;
+    margin-left: auto;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    margin-top: var(--h6-size);
+}
+
+#accordeon-rightCol .accordeon-a-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;      /* ensure parent has height */
+    box-sizing: border-box;
+}
+
+#accordeon-rightCol .accordeon-a-box > div:last-child {
+    margin-top: auto;
+    margin-left: auto;      /* optional: push to bottom */
+    margin-right: var(--h6-size);
+    padding-bottom: var(--h6-size);
+}
+
+.accordeon-cols-wrapper.accordeon.expanded
+{
+    height: 260px;
+    width:  260px;
+    min-height: 260px;
+    min-width: 260px;
+}
+
+#accordeon-leftCol {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 4px;
+    height: 100%;
+}
+
+#accordeon-centerCol {
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+#accordeon-centerCol .accordeon-a-box {
+    display: flex;
+    flex-direction: column; /* stack children vertically */
+    /*border: 1px solid var(--bgColor-neutral-emphasis);*/
+    height: 100%;
+    min-height: 100%;
+}
+
+#accordeon-centerCol .accordeon-a-box > div:first-child {
+    padding-top: var(--h6-size);
+}
+
+#accordeon-centerCol .accordeon-a-box > div:last-child {
+    margin-top: auto;   /* pushes it to the bottom */
+    width: 100%;
+    padding-bottom: var(--h6-size);
+}
+
+.accordeon-DBAttributeStoreItem
+{
+    min-width: 0; 
+    flex-shrink: 1;      /* ensure flexbox allows shrink */
+    overflow: hidden;    /* cut overflowing content */
+}
+
+#expand_lable {
+    display: none;  /* hide by default */
+}
+
+.list-item-index-store:hover #main-DBStoreItem #accordeon-rightCol #expand_lable {
+    display: block;
+}
+
+.list-item-index-store.expanded #main-DBStoreItem #accordeon-rightCol #expand_lable {
+    display: none;
+}
+
+#item_location
+{
+    color: var(--bgColor-emphasis);
+    font-weight: var(--base-text-weight-light);
+    font-size: var(--text-codeInline-size);
+    display: block;
+    white-space: nowrap;
+}

@@ -1,0 +1,67 @@
+
+
+
+.item-store-footer {
+    background-color: var(--bgColor-disabled, var(--color-canvas-subtle)) !important;
+    color: var(--fgColor-muted);
+    font-size: var(--text-body-size-small);
+    height: 40px;
+}
+
+.header-item-store-footer-header {
+    font-size: var(--text-body-size-small);
+}
+
+.OverviewContent-module__Box_1--RhaEy {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    padding-bottom: var(--base-size-16);
+    align-items: center;  /* vertical centering */
+}
+
+.prc-Button-ButtonBase-c50BI {
+    align-items: center;
+    appearance: none;
+    background-color: initial;
+    border: var(--borderWidth-thin,.0625rem) solid;
+    border-color: var(--button-default-borderColor-rest,var(--color-btn-border));
+   /* border-radius: var(--borderRadius-medium,.375rem); */
+    color: var(--button-default-fgColor-rest,var(--color-btn-text));
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: var(--text-body-size-medium,.875rem);
+    font-weight: var(--base-text-weight-medium,500);
+    gap: var(--base-size-8,.5rem);
+    height: var(--control-medium-size,2rem);
+    justify-content: space-between;
+    min-width: max-content;
+    padding-left: var(--control-medium-size, 2.75rem);
+    padding-right: var(--control-medium-size, 2.75rem);
+    text-align: center;
+    -webkit-text-decoration: none;
+    text-decoration: none;
+    transition: 80ms cubic-bezier(.65,0,.35,1);
+    transition-property: color,fill,background-color,border-color;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.prc-Button-ButtonBase-c50BI:where([data-variant=primary]) {
+    height: 40px;
+    background-color: var(--button-primary-bgColor-rest,var(--color-btn-primary-bg));
+    border-color: var(--button-primary-borderColor-rest,var(--color-btn-primary-border));
+    box-shadow: var(--shadow-resting-small,var(--color-shadow-small));
+    color: var(--button-primary-fgColor-rest,var(--color-btn-primary-text));
+}
+
+.link-col
+{
+    font-size: var(--text-body-size-large);
+    display: flex;
+    align-items: center;   /* Vertically center content */
+    justify-content: center; /* Optional: horizontally center */
+    height: 100%;  
+    padding-left: 10px; 
+}

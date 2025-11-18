@@ -1,0 +1,29 @@
+@import url("/static/css/default/base/overlay.css");
+
+
+/* Example: left-align the dialog */
+dialog[data-target="left-toggable-menu.panel"] {
+    position: fixed;
+    left: 0;
+    top: 0;
+    margin: 0;
+    height: 100vh;
+    width: 300px; /* or your desired width */
+    max-width: 100vw;
+    border: none;
+    padding: 0;
+}
+
+
+#dialog-left-toggable-menu::backdrop {
+    opacity: 0.5;
+    transition: opacity 0.5s ease;
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 24px, rgba(0,0,0,0.4) 25px, rgba(0,0,0,0.4) 100vw);
+}
+
+
+/* When .backdrop-visible is added to dialog */
+#dialog-left-toggable-menu.backdrop-visible::backdrop {
+    transition: opacity 0.5s ease;
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 24px, rgba(0,0,0,0.4) 25px, rgba(0,0,0,0.4) 100vw);
+}

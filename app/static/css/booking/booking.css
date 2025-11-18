@@ -1,0 +1,17 @@
+.booking-list-image {
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.no-items-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    color: #888;
+    text-align: center;
+    font-weight: bold;
+}

@@ -1,0 +1,69 @@
+
+.position-relative {
+    position: relative !important;
+}
+
+.pb-2 {
+    padding-bottom: var(--base-size-8, 8px) !important;
+}
+
+.px-2 {
+    padding-right: var(--base-size-8, 8px) !important;
+    padding-left: var(--base-size-8, 8px) !important;
+}
+
+.width-auto {
+    width: auto !important;
+}
+
+.circle {
+    border-radius: var(--borderRadius-full, 50%) !important;
+}
+.pl-3 {
+    padding-left: var(--base-size-16, 16px) !important;
+}
+
+.pr-3 {
+    padding-right: var(--base-size-16, 16px) !important;
+}
+
+.pt-3 {
+    padding-top: var(--base-size-16, 16px) !important;
+}
+
+.d-flex {
+    display: flex !important;
+}
+
+.flex-1 {
+    flex: 1 !important;
+}
+
+.ml-2 {
+    margin-left: var(--base-size-8, 8px) !important;
+}
+
+.gb_Rd {
+    position: relative;
+}
+
+.mr-2 {
+    margin-right: var(--base-size-8, 8px) !important;
+}
+
+.bEP
+{
+    padding: 6px;
+}
+
+.qp form.bas button.bEP {
+  padding: 6px;
+}
+
+.gstt {
+  width: 100%;
+}
+
+.gb_Fc {
+    vertical-align: middle;
+}

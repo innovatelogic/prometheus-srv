@@ -1,0 +1,134 @@
+.AppHeader {
+    --AppHeader-bg: var(--bgColor-inset);
+    color: var(--fgColor-default);
+    background: var(--AppHeader-bg);
+    box-shadow: inset 0 calc(var(--borderWidth-thin, 1px) * -1) var(--borderColor-default);
+}
+
+.AppHeader 
+.AppHeader-globalBar
+{
+    display: flex;
+    padding: var(--base-size-16, var(--base-size-16));
+    gap: var(--base-size-12, 12px);
+}
+
+.AppHeader 
+.Overlay-titleWrap {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.AppHeader 
+.AppHeader-localBar {
+    padding: 0 var(--base-size-16, var(--base-size-16));
+}
+
+.AppHeader 
+.AppHeader-globalBar 
+.AppHeader-actions{
+    display: grid;
+    grid-auto-flow: column;
+    gap: var(--controlStack-medium-gap-auto, 8px);
+}
+
+.AppHeader 
+.AppHeader-globalBar 
+.AppHeader-globalBar-end {
+    flex: 0 1 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--controlStack-medium-gap-auto, 8px);
+    max-height: calc(var(--base-size-32, 32px));
+}
+
+.AppHeader 
+.AppHeader-globalBar 
+.AppHeader-actions::before {
+    margin-inline: var(--base-size-4, var(--base-size-4));
+}
+
+.AppHeader
+.AppHeader-button {
+    position: relative;
+    display: grid;
+    width: var(--base-size-32, 32px);
+    height: var(--base-size-32, 32px);
+    color: var(--fgColor-muted);
+    background: rgba(0,0,0,0);
+    border: solid var(--borderWidth-thin) var(--button-default-borderColor-rest);
+    border-radius: var(--borderRadius-medium, var(--borderRadius-medium));
+    grid-auto-columns: max-content;
+    align-items: center;
+    justify-content: center;
+}
+
+.Button {
+    align-items: center;
+    background-color: initial;
+    border: var(--borderWidth-thin) solid;
+    border-color: rgba(0,0,0,0);
+    border-radius: var(--borderRadius-medium);
+    color: var(--button-default-fgColor-rest);
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: row;
+    font-size: var(--text-body-size-medium);
+    font-weight: var(--base-text-weight-medium);
+    gap: var(--base-size-4);
+    height: var(--control-medium-size);
+    justify-content: space-between;
+    min-width: max-content;
+    padding: 0 var(--control-medium-paddingInline-normal);
+    position: relative;
+    text-align: center;
+    transition: var(--duration-fast) var(--easing-easeInOut);
+    transition-property: color,fill,background-color,border-color;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.Button--secondary {
+    color: var(--button-default-fgColor-rest);
+    fill: var(--fgColor-muted);
+    background-color: var(--button-default-bgColor-rest);
+    border-color: var(--button-default-borderColor-rest);
+    box-shadow: var(--button-default-shadow-resting),var(--button-default-shadow-inset);
+}
+
+.Button-content {
+    align-items: center;
+    display: grid;
+    flex: 1 0 auto;
+    grid-template-areas: "leadingVisual text trailingVisual";
+    grid-template-columns: min-content minmax(0, auto) min-content;
+    place-content: center;
+}
+
+.Button-label {
+    grid-area: text;
+    line-height: var(--text-body-lineHeight-medium);
+    white-space: nowrap;
+}
+
+.global-create-button {
+    padding: 0 var(--control-small-paddingInline-condensed);
+}
+
+.AppHeader-actions > div {
+  display: contents;
+}
+
+.AppHeader-actions > div {
+  display: flex;
+  align-items: center;
+}
+
+.color-fg-mutedcolor-fg-muted, 
+.fgColor-muted {
+    color: var(--fgColor-muted, var(--color-fg-muted)) !important;
+}
+
+.AppHeader .AppHeader-button:hover {
+    background: var(--control-transparent-bgColor-hover);
+}

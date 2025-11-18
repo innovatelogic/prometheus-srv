@@ -1,0 +1,65 @@
+
+.items-list-image {
+    height: 100px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.no-items-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    color: #888;
+    text-align: center;
+    font-weight: bold;
+}
+
+.list-item-multiline-ellipsis {
+    display: -webkit-box;
+    display: box;                        /* fallback for older browsers (optional) */
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+  
+    -webkit-line-clamp: 2;
+    line-clamp: 2;                       /* NEW: standard syntax (future-facing) */
+  
+    overflow: hidden;
+    text-overflow: ellipsis;
+  
+    width: 400px;
+    line-height: 1.2em;
+    max-height: 2.4em;
+    word-break: break-word;
+  
+    color: rgb(17, 76, 115);
+    font-size: 14px;
+  }
+
+.list-row-container {
+    display: flex;
+    flex-direction: row; /* horizontal layout */
+    gap: 10px;            /* horizontal space between children */
+}
+
+.store-item-details-image {
+    height: 300px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.square-container {
+  width: 100px;               /* or 100%, or any size you want */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.square-container img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;          /* Maintains image proportions and crops */
+  object-position: center;    /* Center the crop */
+  display: block;
+}

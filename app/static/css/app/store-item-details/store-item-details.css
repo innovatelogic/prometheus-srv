@@ -1,0 +1,41 @@
+:root {
+  --left-sidebar-width: 200px;
+  --right-sidebar-width: 200px;
+  --list-content-min-width: 600px;
+}
+
+.wrap-store-item-details {
+  display: flex; /* Enables Flexbox layout for the container*/
+  height: auto; /* Optional: Sets the height of the container to fill the viewport */
+  min-height: 100vh;
+}
+
+.store-item-details-sidebar-left {
+  display: block;
+  height: 100%;
+  width: var(--left-sidebar-width);
+  /*position: fixed;*/
+  z-index: 0;
+  top: 0;
+  left: 0;
+  /*background-color: #111111;*/
+  overflow-x: hidden;
+  padding-top: 16px;
+  min-width: 0;   /* critical */
+  flex-shrink: 0;
+}
+
+.store-item-details-sidebar-right {
+  display: block;
+  height: 100%;
+  width: var(--right-sidebar-width);
+  /*position: fixed;*/
+  z-index: 0;
+  top: 0;
+  right: 0;
+  /*background-color: #111111;*/
+  overflow-x: hidden;
+  padding-top: 16px;
+  min-width: 0;   /* critical */
+  flex-shrink: 0;
+}
